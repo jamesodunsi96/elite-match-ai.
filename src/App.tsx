@@ -2705,10 +2705,12 @@ const positionCategory=isGoalkeeper
     <div className="section-title">
       <div>
         <label>ELITE MATCH BROADCAST CENTRE</label>
-        <h2>ELITE MATCH TV</h2>
+                <h2>ELITE MATCH TV</h2>
         <small>Your premium football broadcast centre</small>
+      </div>
     </div>
-<div className="broadcast-hero">
+
+    <div className="broadcast-hero">
   <div className="broadcast-hero-content">
     <label>ELITE MATCH TV · BROADCAST CENTRE</label>
     <h3>Your football. Your broadcast hub.</h3>
