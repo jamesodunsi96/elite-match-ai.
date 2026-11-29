@@ -3650,3 +3650,80 @@ url("/1795724082151.jpg") center / cover no-repeat;
     font-size: 9px;
   }
 }
+
+/* ELITE MATCH — PREMIUM FIXTURE CARDS */
+.matches .match {
+  background: linear-gradient(145deg, #14251f, #0b1512);
+  border: 1px solid rgba(215, 189, 114, .3);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+  transition: .25s ease;
+}
+
+.matches .match:hover {
+  border-color: #d7bd72;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+}
+
+.matches .match .meta {
+  align-items: center;
+  color: #b6c5bb;
+  font-size: 10px;
+  letter-spacing: .5px;
+  margin-bottom: 8px;
+}
+
+.matches .match .meta i {
+  color: #d7bd72;
+  background: rgba(215, 189, 114, .12);
+  border: 1px solid rgba(215, 189, 114, .3);
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 9px;
+}
+
+.matches .match .teams {
+  padding: 22px 0;
+}
+
+.matches .match .teams > b {
+  color: #f5f7f5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.matches .match .teams > div {
+  text-align: center;
+}
+
+.matches .match .teams > div strong {
+  color: #d7bd72;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.matches .match .teams > div small {
+  display: block;
+  color: #aab9af;
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+.matches .match .team-with-logo img,
+.matches .match .team-with-logo span {
+  border: 1px solid rgba(215, 189, 114, .45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+}
+
+@media(max-width:650px) {
+  .matches {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .matches .match {
+    padding: 16px;
+  }
+}
