@@ -191,11 +191,26 @@ const nav=[
 const pct=(n?:number)=>`${(n??0).toFixed(1)}%`;
 
 const statusLabel=(status:string)=>{
-  if(status==='NS') return 'Scheduled';
-  if(status==='FT') return 'Full time';
-  if(status==='HT') return 'Half time';
-  if(status==='LIVE') return 'Live';
-  return status||'Unknown';
+  const labels:Record<string,string>={
+    NS:'Scheduled',
+    FT:'Full time',
+    AET:'After extra time',
+    PEN:'After penalties',
+    HT:'Half time',
+    LIVE:'Live',
+    INPLAY:'Live',
+    1ST_HALF:'First half',
+    2ND_HALF:'Second half',
+    HALF_TIME:'Half time',
+    EXTRA_TIME:'Extra time',
+    PENALTY:'Penalty shootout',
+    BREAK:'Break',
+    POSTPONED:'Postponed',
+    CANCELLED:'Cancelled',
+    SUSPENDED:'Suspended'
+  };
+
+  return labels[status?.toUpperCase()]||status||'Unknown';
 };
 
 const formatKickoff=(date:string)=>{
