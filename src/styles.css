@@ -3828,3 +3828,48 @@ url("/1795724082151.jpg") center / cover no-repeat;
   font-weight: 900;
   letter-spacing: .5px;
 }
+/* ELITE MATCH — PREMIUM MATCH CENTRE SCOREBOARD */
+.heading:has(.match-centre-teams) {
+  background: radial-gradient(circle at center, #1b3b2d 0%, #111e19 55%, #0b1210 100%) !important;
+  border: 1px solid rgba(215,189,114,.5) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 35px rgba(0,0,0,.3), inset 0 0 30px rgba(215,189,114,.04) !important;
+}
+
+.match-centre-teams {
+  gap: 14px;
+  margin: 24px 0 18px;
+}
+
+.match-centre-teams img,
+.match-centre-teams span {
+  width: 72px;
+  height: 72px;
+  padding: 7px;
+  border: 2px solid rgba(215,189,114,.65);
+  box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+
+.match-centre-teams b {
+  color: #f5f7f5;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.match-centre-teams em {
+  color: #e8d18b;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:650px) {
+  .match-centre-teams img,
+  .match-centre-teams span {
+    width: 58px;
+    height: 58px;
+  }
+
+  .match-centre-teams b {
+    font-size: 11px;
+  }
+}
