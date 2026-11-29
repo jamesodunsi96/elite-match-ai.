@@ -4714,3 +4714,118 @@ footer {
     font-size: 12px;
   }
                     }
+
+/* ELITE MATCH TV — CUSTOM MATCH PICKER */
+
+.broadcast-picker-trigger {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid #3a5278;
+  border-radius: 13px;
+  background: #0b172b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.broadcast-picker-trigger span:last-child {
+  color: #ffc928;
+  font-size: 13px;
+}
+
+.broadcast-picker-panel {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #30476b;
+  border-radius: 16px;
+  background: #0a1426;
+  box-shadow: 0 16px 35px #0008;
+}
+
+.broadcast-picker-search {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid #354d70;
+  border-radius: 10px;
+  outline: none;
+  background: #101f36;
+  color: #fff;
+  font-size: 13px;
+}
+
+.broadcast-picker-search:focus {
+  border-color: #ffc928;
+}
+
+.broadcast-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.broadcast-match-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 13px 14px;
+  border: 1px solid #263b59;
+  border-radius: 11px;
+  background: #101d32;
+  color: #f5f7ff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.broadcast-match-option:active,
+.broadcast-match-option.selected {
+  border-color: #ffc928;
+  background: #1b2a40;
+}
+
+.broadcast-match-teams {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.broadcast-match-teams span {
+  color: #ffc928;
+  padding: 0 4px;
+}
+
+.broadcast-match-meta {
+  color: #9eb0ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  line-height: 1.5;
+}
+
+@media(max-width:650px) {
+  .broadcast-picker-trigger {
+    min-height: 54px;
+    font-size: 13px;
+  }
+
+  .broadcast-picker-list {
+    max-height: 280px;
+  }
+
+  .broadcast-match-option {
+    padding: 12px;
+  }
+}
