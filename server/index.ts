@@ -914,6 +914,7 @@ type TeamMatch = {
   goalsAgainst: number;
 };
 
+ 
 async function getTeamRecentMatches(teamId: string, limit = 5) {
   const endDate = lagosDate(new Date());
   const startDate = addDays(endDate, -365);
@@ -945,41 +946,60 @@ async function getTeamRecentMatches(teamId: string, limit = 5) {
   ];
 
   const completed: TeamMatch[] = [];
+  const seenFixtureIds = new Set<string>();
 
   for (const fixture of data) {
-    const state =
+    const fixtureId = String(fixture.id ?? '');
+
+    if (!fixtureId || seenFixtureIds.has(fixtureId)) {
+      continue;
+    }
+
+    // Mark only after confirming this is a usable completed record.
+    const state = String(
       fixture.state?.developer_name ||
       fixture.state?.name ||
-      '';
+      ''
+    ).toUpperCase();
 
-    if (!finishedStates.includes(String(state).toUpperCase())) {
+    if (!finishedStates.includes(state)) {
+      continue;
+    }
+
+    const matchDate = fixture.starting_at || '';
+
+    if (!Number.isFinite(Date.parse(matchDate))) {
       continue;
     }
 
     const participants = fixture.participants || [];
 
     const home = participants.find(
-      (team: any) => team.meta?.location === 'home'
+      (team: any) =>
+        String(team.meta?.location || '').toLowerCase() === 'home'
     );
 
     const away = participants.find(
-      (team: any) => team.meta?.location === 'away'
+      (team: any) =>
+        String(team.meta?.location || '').toLowerCase() === 'away'
     );
 
-    if (!home || !away) continue;
+    if (!home || !away) {
+      continue;
+    }
 
     const scores = fixture.scores || [];
 
     const homeScore = scores.find(
       (item: any) =>
-        item.score?.participant === 'home' &&
-        item.description === 'CURRENT'
+        String(item.score?.participant || '').toLowerCase() === 'home' &&
+        String(item.description || '').toUpperCase() === 'CURRENT'
     );
 
     const awayScore = scores.find(
       (item: any) =>
-        item.score?.participant === 'away' &&
-        item.description === 'CURRENT'
+        String(item.score?.participant || '').toLowerCase() === 'away' &&
+        String(item.description || '').toUpperCase() === 'CURRENT'
     );
 
     if (
@@ -992,19 +1012,26 @@ async function getTeamRecentMatches(teamId: string, limit = 5) {
     const homeGoals = Number(homeScore.score.goals);
     const awayGoals = Number(awayScore.score.goals);
 
+    // Reject malformed scores instead of silently counting them.
     if (
-      !Number.isFinite(homeGoals) ||
-      !Number.isFinite(awayGoals)
+      !Number.isInteger(homeGoals) ||
+      !Number.isInteger(awayGoals) ||
+      homeGoals < 0 ||
+      awayGoals < 0
     ) {
       continue;
     }
 
-    const isHome = String(home.id) === teamId;
+    const requestedTeamId = String(teamId);
 
-    if (!isHome && String(away.id) !== teamId) {
+    const isHome = String(home.id) === requestedTeamId;
+    const isAway = String(away.id) === requestedTeamId;
+
+    if (!isHome && !isAway) {
       continue;
     }
 
+    // Convert the fixture score into the requested team's perspective.
     const goalsFor = isHome ? homeGoals : awayGoals;
     const goalsAgainst = isHome ? awayGoals : homeGoals;
 
@@ -1012,28 +1039,31 @@ async function getTeamRecentMatches(teamId: string, limit = 5) {
       goalsFor > goalsAgainst
         ? 'W'
         : goalsFor === goalsAgainst
-        ? 'D'
-        : 'L';
+          ? 'D'
+          : 'L';
 
     completed.push({
-  fixtureId: String(fixture.id),
-  opponent: isHome ? away.name : home.name,
-  date: fixture.starting_at || '',
-  venue: isHome ? 'HOME' : 'AWAY',
-  result,
-  goalsFor,
-  goalsAgainst
-});
+      fixtureId,
+      opponent: isHome ? away.name : home.name,
+      date: matchDate,
+      venue: isHome ? 'HOME' : 'AWAY',
+      result,
+      goalsFor,
+      goalsAgainst
+    });
+
+    seenFixtureIds.add(fixtureId);
   }
 
   return completed
-  .filter(match => Number.isFinite(Date.parse(match.date)))
-  .sort(
-    (a, b) =>
-      new Date(b.date).getTime() - new Date(a.date).getTime()
-  )
-  .slice(0, limit);
+    .sort(
+      (a, b) =>
+        Date.parse(b.date) - Date.parse(a.date)
+    )
+    .slice(0, Math.max(0, limit));
 }
+
+
 
 function summarizeTeam(matches: TeamMatch[]) {
   const count = matches.length;
