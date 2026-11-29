@@ -2705,9 +2705,8 @@ const positionCategory=isGoalkeeper
     <div className="section-title">
       <div>
         <label>ELITE MATCH BROADCAST CENTRE</label>
-        <h2>Match broadcaster finder</h2>
-        <small>Find official TV channels for individual fixtures</small>
-      </div>
+        <h2>ELITE MATCH TV</h2>
+        <small>Your premium football broadcast centre</small>
     </div>
 
     <div className="notice">
