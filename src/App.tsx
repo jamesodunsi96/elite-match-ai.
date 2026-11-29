@@ -2821,6 +2821,17 @@ const positionCategory=isGoalkeeper
     <PlayCircle size={20}/>
     OPEN SPORTYTV
     <ExternalLink size={16}/>
+    </a>
+
+  <a
+    href="https://www.youtube.com/@sportytvafrica/live"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="sportytv-open-button"
+  >
+    <PlayCircle size={20}/>
+    OPEN YOUTUBE LIVE
+    <ExternalLink size={16}/>
   </a>
 </div>
         <div className="broadcast-player-footer">
