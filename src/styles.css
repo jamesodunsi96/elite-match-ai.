@@ -4504,3 +4504,80 @@ footer {
     padding: 13px 15px;
   }
 }
+/* ELITE MATCH TV — PREMIUM TEAM DISPLAY */
+
+.broadcast-team-versus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 5vw, 55px);
+  width: 100%;
+  margin: 18px 0;
+}
+
+.broadcast-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.broadcast-team img,
+.broadcast-team-fallback {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  padding: 12px;
+  background: linear-gradient(145deg, #172c4c, #091326);
+  border: 1px solid #ffc928;
+  box-shadow: 0 0 25px #ffc92825;
+}
+
+.broadcast-team-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffc928;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.broadcast-team strong {
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.broadcast-versus {
+  color: #ffc928;
+  font-size: 24px;
+  font-weight: 1000;
+  text-shadow: 0 0 18px #ffc92866;
+}
+
+@media(max-width: 650px) {
+  .broadcast-team-versus {
+    gap: 12px;
+  }
+
+  .broadcast-team img,
+  .broadcast-team-fallback {
+    width: 65px;
+    height: 65px;
+    padding: 9px;
+  }
+
+  .broadcast-team strong {
+    font-size: 12px;
+  }
+
+  .broadcast-versus {
+    font-size: 18px;
+  }
+}
