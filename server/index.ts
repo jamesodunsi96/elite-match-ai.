@@ -1063,7 +1063,7 @@ async function getTeamRecentMatches(teamId: string, limit = 5) {
     .slice(0, Math.max(0, limit));
 }
 
-
+function summarizeTeam(matches: TeamMatch[]) {
 
 function summarizeTeam(matches: TeamMatch[]) {
   const count = matches.length;
@@ -1078,23 +1078,90 @@ function summarizeTeam(matches: TeamMatch[]) {
     0
   );
 
+  const cleanSheets = matches.filter(
+    match => match.goalsAgainst === 0
+  ).length;
+
+  const failedToScore = matches.filter(
+    match => match.goalsFor === 0
+  ).length;
+
+  const bttsYes = matches.filter(
+    match => match.goalsFor > 0 && match.goalsAgainst > 0
+  ).length;
+
+  const over15 = matches.filter(
+    match => match.goalsFor + match.goalsAgainst >= 2
+  ).length;
+
+  const over25 = matches.filter(
+    match => match.goalsFor + match.goalsAgainst >= 3
+  ).length;
+
+  const over35 = matches.filter(
+    match => match.goalsFor + match.goalsAgainst >= 4
+  ).length;
+
+  const percentage = (value: number) =>
+    count
+      ? Number(((value / count) * 100).toFixed(1))
+      : null;
+
   return {
     matchesPlayed: count,
     form: matches.map(match => match.result),
+
     wins: matches.filter(match => match.result === 'W').length,
     draws: matches.filter(match => match.result === 'D').length,
     losses: matches.filter(match => match.result === 'L').length,
+
     goalsScored: goalsFor,
     goalsConceded: goalsAgainst,
+
     averageGoalsScored: count
       ? Number((goalsFor / count).toFixed(2))
       : null,
+
     averageGoalsConceded: count
       ? Number((goalsAgainst / count).toFixed(2))
       : null,
+
+    cleanSheets: {
+      count: cleanSheets,
+      percentage: percentage(cleanSheets)
+    },
+
+    failedToScore: {
+      count: failedToScore,
+      percentage: percentage(failedToScore)
+    },
+
+    btts: {
+      yes: bttsYes,
+      no: count - bttsYes,
+      yesPercentage: percentage(bttsYes),
+      noPercentage: percentage(count - bttsYes)
+    },
+
+    goalTotals: {
+      over15: {
+        count: over15,
+        percentage: percentage(over15)
+      },
+      over25: {
+        count: over25,
+        percentage: percentage(over25)
+      },
+      over35: {
+        count: over35,
+        percentage: percentage(over35)
+      }
+    },
+
     recentMatches: matches
   };
 }
+
 
 // ELITE MATCH AI BEST PICKS ENGINE
 
