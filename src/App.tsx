@@ -2708,7 +2708,18 @@ const positionCategory=isGoalkeeper
         <h2>ELITE MATCH TV</h2>
         <small>Your premium football broadcast centre</small>
     </div>
-
+<div className="broadcast-hero">
+  <div className="broadcast-hero-content">
+    <label>ELITE MATCH TV · BROADCAST CENTRE</label>
+    <h3>Your football. Your broadcast hub.</h3>
+    <p>
+      Discover official broadcaster listings for your selected football fixtures.
+    </p>
+  </div>
+  <div className="broadcast-hero-icon">
+    <Tv size={42} />
+  </div>
+</div>
     <div className="notice">
       <ShieldCheck/>
       <div>
