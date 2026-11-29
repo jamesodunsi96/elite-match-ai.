@@ -2827,13 +2827,21 @@ const positionCategory=isGoalkeeper
                       <a
                         href={station.url}
                         target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visit broadcaster <ExternalLink/>
-                      </a>
-                    ):(
-                      <small>Official website link not provided</small>
-                    )}
+                        rel="noopener noreferrer" 
+{station.url?(
+  <a
+    className="broadcast-watch-button"
+    href={station.url}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <PlayCircle size={18}/>
+    WATCH LIVE
+    <ExternalLink size={15}/>
+  </a>
+):(
+  <small>Official streaming link unavailable</small>
+)}
                   </div>
                 </article>
               );
