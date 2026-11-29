@@ -3873,3 +3873,142 @@ url("/1795724082151.jpg") center / cover no-repeat;
     font-size: 11px;
   }
 }
+/* ELITE MATCH — PREMIUM LIVE VIDEO CENTRE */
+
+.live-video-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.live-video-page .section-title h2 {
+  color: #f4f5f2;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -.5px;
+}
+
+.live-video-page .section-title small {
+  color: #9ca99f;
+}
+
+.live-video-page .notice {
+  border: 1px solid rgba(215,189,114,.35);
+  background: linear-gradient(120deg, #182820, #101914);
+  border-radius: 16px;
+}
+
+.live-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.live-video-card {
+  overflow: hidden;
+  background: linear-gradient(145deg, #18251e, #101713);
+  border: 1px solid rgba(215,189,114,.25);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.live-video-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(215,189,114,.7);
+}
+
+.live-video-art {
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e8d18b;
+  position: relative;
+}
+
+.live-video-art svg {
+  width: 52px;
+  height: 52px;
+  stroke-width: 1.5;
+}
+
+.live-video-art span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.fifa-art {
+  background: radial-gradient(circle, #294d3a, #111b15 75%);
+}
+
+.youtube-art {
+  background: radial-gradient(circle, #442323, #171212 75%);
+  color: #ff7777;
+}
+
+.live-video-info {
+  padding: 20px;
+}
+
+.live-video-info label {
+  color: #d7bd72;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.live-video-info h3 {
+  color: #f5f7f5;
+  font-size: 23px;
+  margin: 9px 0;
+}
+
+.live-video-info p {
+  color: #aab5ad;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 66px;
+}
+
+.live-video-info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d5ad4c, #f3d98c);
+  color: #17202c;
+  font-size: 12px;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.live-video-info a svg {
+  width: 14px;
+  height: 14px;
+}
+
+.live-video-page .empty {
+  border: 1px dashed rgba(215,189,114,.3);
+  border-radius: 18px;
+  background: rgba(20,31,25,.65);
+}
+
+@media(max-width:650px) {
+  .live-video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .live-video-art {
+    min-height: 145px;
+  }
+
+  .live-video-info p {
+    min-height: auto;
+  }
+}
