@@ -4370,3 +4370,137 @@ footer {
     font-size: 15px;
   }
 }
+/* ELITE MATCH TV — CINEMATIC VIEWING SCREEN */
+
+.broadcast-player-shell {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #294875;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #101f3b, #050c1b);
+  box-shadow: 0 18px 45px #0008;
+}
+
+.broadcast-player-top,
+.broadcast-player-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 22px;
+}
+
+.broadcast-player-top {
+  border-bottom: 1px solid #263e65;
+}
+
+.broadcast-player-top > span:first-child,
+.broadcast-player-footer span:first-child {
+  color: #ffc928;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.broadcast-live-label {
+  color: #aab8d0;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.broadcast-live-label i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #16e58a;
+  box-shadow: 0 0 10px #16e58a;
+}
+
+.broadcast-player-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  padding: 35px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #174b8a66, transparent 55%),
+    linear-gradient(135deg, #07152c, #030817 75%);
+}
+
+.broadcast-screen-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #075cff20;
+  filter: blur(70px);
+}
+
+.broadcast-screen-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 13px;
+  max-width: 650px;
+}
+
+.broadcast-screen-content svg {
+  color: #ffc928;
+  filter: drop-shadow(0 0 18px #ffc92855);
+}
+
+.broadcast-screen-content > span {
+  color: #ffc928;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.broadcast-screen-content h2 {
+  color: #fff;
+  font-size: clamp(20px, 4vw, 34px);
+  font-weight: 900;
+  margin: 4px 0;
+}
+
+.broadcast-screen-content p {
+  color: #d0dcf1;
+  font-size: 14px;
+  margin: 0;
+}
+
+.broadcast-screen-content small {
+  color: #8fa5c5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.broadcast-player-footer {
+  border-top: 1px solid #263e65;
+}
+
+.broadcast-player-footer span:last-child {
+  color: #8fa5c5;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 650px) {
+  .broadcast-player-screen {
+    min-height: 250px;
+    padding: 25px 15px;
+  }
+
+  .broadcast-player-top,
+  .broadcast-player-footer {
+    padding: 13px 15px;
+  }
+}
