@@ -1805,7 +1805,9 @@ app.get('/api/fixture-broadcasts/:fixtureId', async (req, res) => {
       name: station.name,
       url: station.url || null,
       logo: station.image_path || null,
-      countries: station.countries || []
+      countries: (station.countries || [])
+  .map((country: any) => country.name)
+  .filter(Boolean)
     }));
 
     return res.json({
