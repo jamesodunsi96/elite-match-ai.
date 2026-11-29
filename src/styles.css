@@ -3818,3 +3818,13 @@ url("/1795724082151.jpg") center / cover no-repeat;
     font-size: 27px;
   }
 }
+/* FIX — AI BEST PICK RANK BADGE */
+.best-picks-grid .match .meta .pick-rank.rank-1 {
+  color: #17202c !important;
+  background: linear-gradient(135deg, #d5ad4c, #f3d98c);
+  border: 1px solid #f3d98c;
+  opacity: 1;
+  text-shadow: none;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
