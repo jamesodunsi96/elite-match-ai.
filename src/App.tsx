@@ -1390,35 +1390,83 @@ Open Dashboard <ChevronRight size={16}/>
                 ← Back to matches
               </button>
 
-              <div className="heading">
-                <label>MATCH CENTRE · {chosen.competition}</label>
-                <div className="match-centre-teams">
-  <div>
-    {chosen.homeLogo ? (
-      <img src={chosen.homeLogo} alt={`${chosen.home} logo`} />
-    ) : (
-      <span>{chosen.home[0]}</span>
-    )}
-    <b>{chosen.home}</b>
-  </div>
+              <div className="heading" style={{
+  background:'linear-gradient(135deg,#111827,#172b25,#111827)',
+  border:'1px solid rgba(215,189,114,.3)',
+  borderRadius:20,
+  padding:'26px 18px',
+  marginBottom:24,
+  textAlign:'center',
+  boxShadow:'0 12px 35px rgba(0,0,0,.22)'
+}}>
+  <label style={{
+    color:'#d7bd72',
+    letterSpacing:2,
+    fontWeight:800,
+    fontSize:12
+  }}>
+    ELITE MATCH · MATCH CENTRE
+  </label>
 
-  <em>VS</em>
-
-  <div>
-    {chosen.awayLogo ? (
-      <img src={chosen.awayLogo} alt={`${chosen.away} logo`} />
-    ) : (
-      <span>{chosen.away[0]}</span>
-    )}
-    <b>{chosen.away}</b>
-  </div>
-</div>
-  <p>
-     {chosen.score ? `LIVE SCORE: ${chosen.score} · ` : ''}
-     Kick-off {formatKickoff(chosen.kickoff)}
-    · {statusLabel(chosen.status)}
+  <p style={{
+    fontSize:13,
+    opacity:.7,
+    margin:'8px 0 22px'
+  }}>
+    {chosen.competition}
   </p>
-              </div>
+
+  <div className="match-centre-teams">
+    <div>
+      {chosen.homeLogo ? (
+        <img src={chosen.homeLogo} alt={`${chosen.home} logo`} />
+      ) : (
+        <span>{chosen.home[0]}</span>
+      )}
+      <b>{chosen.home}</b>
+    </div>
+
+    <em style={{color:'#d7bd72'}}>VS</em>
+
+    <div>
+      {chosen.awayLogo ? (
+        <img src={chosen.awayLogo} alt={`${chosen.away} logo`} />
+      ) : (
+        <span>{chosen.away[0]}</span>
+      )}
+      <b>{chosen.away}</b>
+    </div>
+  </div>
+
+  {chosen.score && (
+    <div style={{
+      fontSize:30,
+      fontWeight:900,
+      color:'#fff',
+      marginTop:18
+    }}>
+      {chosen.score}
+    </div>
+  )}
+
+  <div style={{
+    display:'inline-block',
+    marginTop:18,
+    padding:'9px 16px',
+    borderRadius:30,
+    background:'rgba(215,189,114,.12)',
+    border:'1px solid rgba(215,189,114,.3)',
+    color:'#d7bd72',
+    fontSize:12,
+    fontWeight:700
+  }}>
+    {statusLabel(chosen.status)}
+  </div>
+
+  <p style={{fontSize:13,opacity:.7,marginTop:14}}>
+    Kick-off {formatKickoff(chosen.kickoff)}
+  </p>
+</div>
 {fixtureDetailsLoading&&(
   <div className="empty">
     Loading official player and fixture details…
