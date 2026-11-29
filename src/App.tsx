@@ -2700,82 +2700,175 @@ const positionCategory=isGoalkeeper
                     </div>
                   )}
                 </>
-                              ):page==='LIVE VIDEO'?(
-                <section className="live-video-page">
-                  <div className="section-title">
-                    <div>
-                      <label>ELITE MATCH BROADCAST CENTRE</label>
-                      <h2>Watch football live</h2>
-                      <small>Official broadcasters and authorised free streams</small>
-                    </div>
-                  </div>
+                          ):page==='LIVE VIDEO'?(
+  <section className="live-video-page">
+    <div className="section-title">
+      <div>
+        <label>ELITE MATCH BROADCAST CENTRE</label>
+        <h2>Match broadcaster finder</h2>
+        <small>Find official TV channels for individual fixtures</small>
+      </div>
+    </div>
 
-                  <div className="notice">
-                    <ShieldCheck/>
-                    <div>
-                      <b>Official streams only</b>
-                      <p>
-                        We only link to broadcasters and platforms authorised
-                        to show football. Availability depends on your country
-                        and the competition's broadcasting rights.
-                      </p>
-                    </div>
-                  </div>
+    <div className="notice">
+      <ShieldCheck/>
+      <div>
+        <b>Official broadcasters only</b>
+        <p>
+          Select a match to see its listed broadcasters.
+          Nigeria availability is only confirmed when Nigeria
+          appears in the broadcaster's country list.
+        </p>
+      </div>
+    </div>
 
-                  <div className="live-video-grid">
-                    <article className="live-video-card">
-                      <div className="live-video-art fifa-art">
-                        <Tv/>
-                        <span>OFFICIAL PLATFORM</span>
-                      </div>
-                      <div className="live-video-info">
-                        <label>FIFA STREAMING</label>
-                        <h3>FIFA+</h3>
-                        <p>
-                          Discover selected live matches, replays,
-                          highlights and football programmes.
-                        </p>
-                        <a href="https://www.plus.fifa.com/"
-                           target="_blank" rel="noopener noreferrer">
-                          Explore FIFA+ <ExternalLink/>
-                        </a>
-                      </div>
-                    </article>
+    <div className="broadcast-selector">
+      <label htmlFor="broadcast-fixture">SELECT A MATCH</label>
+      <select
+        id="broadcast-fixture"
+        value={broadcastFixtureId}
+        onChange={e=>setBroadcastFixtureId(e.target.value)}
+      >
+        <option value="">Choose a match...</option>
+        {matches.map(m=>(
+          <option key={m.id} value={m.id}>
+            {m.home} vs {m.away} · {m.competition}
+          </option>
+        ))}
+      </select>
+    </div>
 
-                    <article className="live-video-card">
-                      <div className="live-video-art youtube-art">
-                        <PlayCircle/>
-                        <span>OFFICIAL CHANNEL</span>
-                      </div>
-                      <div className="live-video-info">
-                        <label>FOOTBALL BROADCASTS</label>
-                        <h3>FIFA on YouTube</h3>
-                        <p>
-                          Find official football videos and any live
-                          broadcasts made available by FIFA.
-                        </p>
-                        <a href="https://www.youtube.com/@FIFA"
-                           target="_blank" rel="noopener noreferrer">
-                          Visit YouTube <ExternalLink/>
-                        </a>
-                      </div>
-                    </article>
-                  </div>
+    {broadcastLoading&&(
+      <div className="empty">
+        <Tv/>
+        <h3>Finding official broadcasters...</h3>
+        <p>Checking Sportmonks broadcast listings.</p>
+      </div>
+    )}
 
-                  <div className="empty">
+    {broadcastError&&(
+      <div className="notice">
+        <ShieldCheck/>
+        <div>
+          <b>Unable to load broadcasters</b>
+          <p>{broadcastError}</p>
+        </div>
+      </div>
+    )}
+
+    {broadcastData&&(
+      <>
+        <div className="section-title">
+          <div>
+            <label>OFFICIAL TV LISTINGS</label>
+            <h2>
+              {matches.find(m=>m.id===broadcastFixtureId)?.home}
+              {' vs '}
+              {matches.find(m=>m.id===broadcastFixtureId)?.away}
+            </h2>
+            <small>
+              {broadcastData.stations.length} broadcaster listings found
+            </small>
+          </div>
+        </div>
+
+        {broadcastData.stations.length===0?(
+          <div className="empty">
+            <Tv/>
+            <h3>No broadcaster listings found</h3>
+            <p>
+              Sportmonks has no TV station listing for this fixture.
+              This does not prove the match is not being broadcast.
+            </p>
+          </div>
+        ):(
+          <div className="live-video-grid">
+            {broadcastData.stations.map(station=>{
+              const nigeriaConfirmed=station.countries.some(
+                country=>country.toLowerCase()==='nigeria'
+              );
+              const international=station.countries.some(
+                country=>country.toLowerCase()==='international'
+              );
+
+              return (
+                <article className="live-video-card" key={station.id}>
+                  <div className="live-video-art">
                     <Tv/>
-                    <h3>More official live channels coming</h3>
-                    <p>
-                      Match-specific viewing links will appear here
-                      when an authorised free broadcast is confirmed.
-                      We will never display pirated streams.
-                    </p>
+                    <span>SPORTMONKS TV LISTING</span>
                   </div>
-                </section>
-                            ):page==='Football Live'?(
-                <>
-                  <div className="section-title">
-  <div>
+
+                  <div className="live-video-info">
+                    <label>
+                      {nigeriaConfirmed
+                        ?'NIGERIA LISTING'
+                        :international
+                        ?'INTERNATIONAL LISTING'
+                        :'REGIONAL LISTING'}
+                    </label>
+
+                    <h3>{station.name}</h3>
+
+                    <p>
+                      Countries: {station.countries.length
+                        ?station.countries.join(', ')
+                        :'Not specified'}
+                    </p>
+
+                    <p>
+                      {nigeriaConfirmed
+                        ?'Nigeria is included in this broadcaster listing.'
+                        :international
+                        ?'International coverage is listed, but Nigeria availability is not confirmed.'
+                        :'Nigeria availability is not confirmed.'}
+                    </p>
+
+                    {station.url?(
+                      <a
+                        href={station.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit broadcaster <ExternalLink/>
+                      </a>
+                    ):(
+                      <small>Official website link not provided</small>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </>
+    )}
+
+    {!broadcastFixtureId&&(
+      <div className="empty">
+        <Tv/>
+        <h3>Select a football match</h3>
+        <p>
+          Choose a fixture above to find its available TV broadcaster listings.
+        </p>
+      </div>
+    )}
+
+    <div className="notice">
+      <ShieldCheck/>
+      <div>
+        <b>Broadcasting rights notice</b>
+        <p>
+          These are broadcaster listings, not direct video streams.
+          Subscriptions, regional restrictions and match rights may apply.
+          We do not provide unauthorised streams.
+        </p>
+      </div>
+    </div>
+  </section>
+):page==='Football Live'?(
+  <>
+    <div className="section-title">
+      <div>
     <label>LIVE FOOTBALL CENTRE</label>
     <h2>Matches happening now</h2>
 
