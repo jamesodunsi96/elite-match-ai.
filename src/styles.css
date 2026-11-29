@@ -3727,3 +3727,94 @@ url("/1795724082151.jpg") center / cover no-repeat;
     padding: 16px;
   }
 }
+
+/* ELITE MATCH — PREMIUM AI BEST PICKS */
+.best-picks-grid .match {
+  background: linear-gradient(145deg, #172a22, #0a1511);
+  border: 1px solid rgba(215, 189, 114, .35);
+  border-radius: 18px;
+  padding: 19px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+  transition: .25s ease;
+}
+
+.best-picks-grid .match:hover {
+  border-color: #d7bd72;
+  transform: translateY(-3px);
+}
+
+.best-picks-grid .pick-market {
+  background: rgba(215, 189, 114, .09);
+  border: 1px solid rgba(215, 189, 114, .28);
+  border-radius: 12px;
+  padding: 13px;
+  margin: 12px 0;
+}
+
+.best-picks-grid .pick-market b {
+  color: #e8d18b;
+  font-size: 15px;
+}
+
+.best-picks-grid .pick-estimate {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.best-picks-grid .pick-estimate > b {
+  color: #d7bd72;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.best-picks-grid .pick-estimate .bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .09);
+}
+
+.best-picks-grid .pick-estimate .bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8c7135, #e5cf83);
+}
+
+.best-picks-grid .pick-details {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid rgba(215, 189, 114, .2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.best-picks-grid .pick-details summary {
+  color: #e5cf83;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.best-picks-grid .pick-details[open] summary {
+  margin-bottom: 15px;
+}
+
+.best-picks-grid .pick-rank {
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-weight: 800;
+}
+
+@media(max-width:650px) {
+  .best-picks-grid .match {
+    padding: 15px;
+  }
+
+  .best-picks-grid .pick-estimate > b {
+    font-size: 27px;
+  }
+}
