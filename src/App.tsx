@@ -2543,18 +2543,25 @@ const positionCategory=isGoalkeeper
                     ))}
                   </div>
 
-                  {!liveLoading&&!liveError&&liveMatches.filter(m =>
-                    /(LIVE|INPLAY|1ST_HALF|2ND_HALF|HALF_TIME|EXTRA_TIME|PENALTY)/i.test(m.status)
-                  ).length===0&&(
-                    <div className="empty">
-                      <Wifi/>
-                      <h3>No live matches found right now</h3>
-                      <p>
-                        Refresh later when matches are in progress.
-                        Upcoming fixtures are still available in Fixtures.
-                      </p>
-                    </div>
-                  )}
+                  {!liveLoading && !liveError && liveMatches.filter(m =>
+  /(LIVE|INPLAY|1ST_HALF|2ND_HALF|HALF_TIME|EXTRA_TIME|PENALTY)/i.test(m.status)
+).length === 0 && (
+  <div className="empty">
+    <Wifi/>
+    <h3>No live matches at the moment</h3>
+    <p>
+      Sportmonks is connected, but no matches are currently in progress.
+      Check the Upcoming Matches section below for the next fixtures.
+    </p>
+    {liveUpdatedAt && (
+      <small>
+        Last successful check: {liveUpdatedAt.toLocaleTimeString('en-GB', {
+          timeZone: 'Africa/Lagos'
+        })} WAT
+      </small>
+    )}
+  </div>
+)}
                   <div className="section-title">
   <div>
     <label>COMING UP</label>
