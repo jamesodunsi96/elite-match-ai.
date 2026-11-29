@@ -1623,13 +1623,14 @@ Open Dashboard <ChevronRight size={16}/>
           </b>
         </div>
 
-        <div style={{
-          height:440,
+                <div style={{
+          height:500,
           position:'relative',
           overflow:'hidden',
-          border:'2px solid rgba(255,255,255,.65)',
-          borderRadius:10,
-          background:'linear-gradient(90deg,#145c39,#197447,#145c39)'
+          border:'2px solid rgba(215,189,114,.65)',
+          borderRadius:16,
+          background:'repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0px,rgba(255,255,255,.035) 45px,transparent 45px,transparent 90px),linear-gradient(90deg,#0b3828,#12613c,#0b3828)',
+          boxShadow:'inset 0 0 35px rgba(0,0,0,.3),0 10px 25px rgba(0,0,0,.2)'
         }}>
           <div style={{
             position:'absolute',
@@ -1644,7 +1645,6 @@ Open Dashboard <ChevronRight size={16}/>
             top:'50%',
             borderTop:'1px solid rgba(255,255,255,.55)'
           }}/>
-
           <div style={{
             position:'absolute',
             width:90,
