@@ -1742,9 +1742,54 @@ app.get('/api/fixture-odds/:fixtureId', async (req, res) => {
     });
   }
 });
+// Get broadcasters for a specific fixture.
+app.get('/api/fixture-broadcasts/:fixtureId', async (req, res) => {
+  const { fixtureId } = req.params;
 
+  if (!/^\d+$/.test(fixtureId) ||
+      !Number.isSafeInteger(Number(fixtureId)) ||
+      Number(fixtureId) <= 0) {
+    return res.status(400).json({
+      error: 'A valid fixture ID is required.'
+    });
+  }
 
-    
+  try {
+    const url = new URL(
+      `https://api.sportmonks.com/v3/football/tv-stations/fixtures/${fixtureId}`
+    );
+
+    url.searchParams.set('include', 'countries');
+
+    const data = await sportmonksGet(url);
+
+    if (!Array.isArray(data)) {
+      throw new Error('Unexpected broadcaster response.');
+    }
+
+    const stations = data.map((station: any) => ({
+      id: station.id,
+      name: station.name,
+      url: station.url || null,
+      logo: station.image_path || null,
+      countries: station.countries || []
+    }));
+
+    return res.json({
+      source: 'SPORTMONKS',
+      fixtureId,
+      available: stations.length > 0,
+      stations
+    });
+  } catch (error) {
+    console.error('Fixture broadcasters error:', error);
+
+    return res.status(502).json({
+      source: 'SPORTMONKS',
+      error: 'Unable to retrieve broadcaster information.'
+    });
+  }
+});
 
 // Get real fixtures from Sportmonks.
 app.get('/api/matches', async (_req, res) => {
