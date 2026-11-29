@@ -2795,7 +2795,15 @@ const positionCategory=isGoalkeeper
           </div>
         ):(
           <div className="live-video-grid">
-            {broadcastData.stations.map(station=>{
+            {[...broadcastData.stations].sort((a,b)=>{
+  const aNigeria=a.countries.some(
+    country=>country.toLowerCase()==='nigeria'
+  );
+  const bNigeria=b.countries.some(
+    country=>country.toLowerCase()==='nigeria'
+  );
+  return Number(bNigeria)-Number(aNigeria);
+}).map(station=>{
               const nigeriaConfirmed=station.countries.some(
                 country=>country.toLowerCase()==='nigeria'
               );
