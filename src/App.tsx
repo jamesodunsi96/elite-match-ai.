@@ -4,7 +4,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {
   Activity,BrainCircuit,CalendarDays,ChartNoAxesCombined,Database,
 ChevronRight,Clock3,Menu,Search,ShieldCheck,Sparkles,
-Target,Trophy,Wifi,X,RefreshCw,Bell
+  Target,Trophy,Wifi,X,RefreshCw,Bell,Tv,PlayCircle,ExternalLink
 } from 'lucide-react';
 
 type Match={
@@ -183,6 +183,7 @@ const nav=[
   {name:'Overview',icon:Activity},
   {name:'Fixtures',icon:CalendarDays},
   {name:'Football Live',icon:Wifi},
+  {name:'LIVE VIDEO',icon:Tv},
   {name:'AI Best Picks',icon:Sparkles},
   {name:'Performance',icon:ChartNoAxesCombined},
   {name:'Trust Centre',icon:ShieldCheck}
@@ -2655,6 +2656,78 @@ const positionCategory=isGoalkeeper
                     </div>
                   )}
                 </>
+                              ):page==='LIVE VIDEO'?(
+                <section className="live-video-page">
+                  <div className="section-title">
+                    <div>
+                      <label>ELITE MATCH BROADCAST CENTRE</label>
+                      <h2>Watch football live</h2>
+                      <small>Official broadcasters and authorised free streams</small>
+                    </div>
+                  </div>
+
+                  <div className="notice">
+                    <ShieldCheck/>
+                    <div>
+                      <b>Official streams only</b>
+                      <p>
+                        We only link to broadcasters and platforms authorised
+                        to show football. Availability depends on your country
+                        and the competition's broadcasting rights.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="live-video-grid">
+                    <article className="live-video-card">
+                      <div className="live-video-art fifa-art">
+                        <Tv/>
+                        <span>OFFICIAL PLATFORM</span>
+                      </div>
+                      <div className="live-video-info">
+                        <label>FIFA STREAMING</label>
+                        <h3>FIFA+</h3>
+                        <p>
+                          Discover selected live matches, replays,
+                          highlights and football programmes.
+                        </p>
+                        <a href="https://www.plus.fifa.com/"
+                           target="_blank" rel="noopener noreferrer">
+                          Explore FIFA+ <ExternalLink/>
+                        </a>
+                      </div>
+                    </article>
+
+                    <article className="live-video-card">
+                      <div className="live-video-art youtube-art">
+                        <PlayCircle/>
+                        <span>OFFICIAL CHANNEL</span>
+                      </div>
+                      <div className="live-video-info">
+                        <label>FOOTBALL BROADCASTS</label>
+                        <h3>FIFA on YouTube</h3>
+                        <p>
+                          Find official football videos and any live
+                          broadcasts made available by FIFA.
+                        </p>
+                        <a href="https://www.youtube.com/@ FIFA"
+                           target="_blank" rel="noopener noreferrer">
+                          Visit YouTube <ExternalLink/>
+                        </a>
+                      </div>
+                    </article>
+                  </div>
+
+                  <div className="empty">
+                    <Tv/>
+                    <h3>More official live channels coming</h3>
+                    <p>
+                      Match-specific viewing links will appear here
+                      when an authorised free broadcast is confirmed.
+                      We will never display pirated streams.
+                    </p>
+                  </div>
+                </section>
                             ):page==='Football Live'?(
                 <>
                   <div className="section-title">
