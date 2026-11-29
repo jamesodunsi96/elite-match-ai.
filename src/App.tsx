@@ -2805,7 +2805,24 @@ const positionCategory=isGoalkeeper
             </small>
           </div>
         </div>
-
+<div className="sportytv-connect">
+  <span>OFFICIAL LIVE FOOTBALL</span>
+  <h3>Watch on SportyTV</h3>
+  <p>
+    Explore available live football matches on the
+    official SportyTV platform.
+  </p>
+  <a
+    href="https://sporty.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="sportytv-open-button"
+  >
+    <PlayCircle size={20}/>
+    OPEN SPORTYTV
+    <ExternalLink size={16}/>
+  </a>
+</div>
         <div className="broadcast-player-footer">
           <span>OFFICIAL BROADCAST INFORMATION</span>
           <span>ELITE MATCH AI</span>
