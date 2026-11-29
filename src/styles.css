@@ -4272,3 +4272,101 @@ footer {
     height: 30px;
   }
 }
+/* ELITE MATCH TV — COMPACT PREMIUM BROADCAST CARDS */
+
+.live-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.live-video-card {
+  display: flex;
+  flex-direction: row;
+  min-width: 0;
+  background: linear-gradient(145deg, #12213d, #081429);
+  border: 1px solid #263e65;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px #0005;
+}
+
+.live-video-card:hover {
+  border-color: #ffc928;
+  transform: translateY(-3px);
+}
+
+.live-video-art {
+  min-height: 0;
+  width: 75px;
+  flex-shrink: 0;
+  background: linear-gradient(160deg, #12376a, #09152b);
+  border-right: 1px solid #263e65;
+}
+
+.live-video-art svg {
+  width: 30px;
+  height: 30px;
+  color: #ffc928;
+}
+
+.live-video-art span {
+  display: none;
+}
+
+.live-video-info {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+}
+
+.live-video-info label {
+  display: inline-block;
+  color: #ffc928;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.live-video-info h3 {
+  font-size: 17px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.live-video-info p {
+  font-size: 11px;
+  line-height: 1.5;
+  min-height: 0;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.broadcast-watch-button {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 9px 12px;
+  font-size: 10px;
+}
+
+@media (max-width: 650px) {
+  .live-video-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .live-video-card {
+    min-height: 0;
+  }
+
+  .live-video-art {
+    width: 58px;
+  }
+
+  .live-video-info {
+    padding: 12px;
+  }
+
+  .live-video-info h3 {
+    font-size: 15px;
+  }
+}
