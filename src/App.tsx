@@ -2463,6 +2463,20 @@ const positionCategory=isGoalkeeper
                     <div>
                       <label>LIVE FOOTBALL CENTRE</label>
                       <h2>Matches happening now</h2>
+
+{liveUpdatedAt && (
+  <small>
+    Last updated: {liveUpdatedAt.toLocaleTimeString('en-GB', {
+      timeZone: 'Africa/Lagos'
+    })} WAT
+  </small>
+)}
+</div>
+
+<button onClick={loadLiveMatches}>
+  <RefreshCw/>
+  Refresh
+</button>
                     </div>
                     <button onClick={loadLiveMatches}>
                       <RefreshCw/>
