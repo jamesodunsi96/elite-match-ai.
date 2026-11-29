@@ -21,7 +21,19 @@ type Match={
   score:string|null;
   dataLabel:string;
 };
+type BroadcastStation = {
+  id: number;
+  name: string;
+  url: string | null;
+  countries: string[];
+};
 
+type BroadcastResponse = {
+  source: string;
+  fixtureId: string;
+  available: boolean;
+  stations: BroadcastStation[];
+};
 type Pred={
   matchId?:string;
   model:string;
@@ -271,6 +283,38 @@ const [pushMessage,setPushMessage]=useState('');
   const[liveMatches,setLiveMatches]=useState<Match[]>([]);
 const[liveLoading,setLiveLoading]=useState(false);
 const[liveError,setLiveError]=useState('');
+  const [broadcastFixtureId,setBroadcastFixtureId]=useState('');
+const [broadcastData,setBroadcastData]=useState<BroadcastResponse|null>(null);
+const [broadcastLoading,setBroadcastLoading]=useState(false);
+const [broadcastError,setBroadcastError]=useState('');
+
+useEffect(()=>{
+  if(page!=='LIVE VIDEO'||!broadcastFixtureId) return;
+
+  let cancelled=false;
+
+  setBroadcastLoading(true);
+  setBroadcastError('');
+  setBroadcastData(null);
+
+  fetch(`/api/fixture-broadcasts/${broadcastFixtureId}`)
+    .then(async r=>{
+      const data=await r.json();
+      if(!r.ok) throw new Error(data.error||'Unable to load broadcasters.');
+      return data as BroadcastResponse;
+    })
+    .then(data=>{
+      if(!cancelled) setBroadcastData(data);
+    })
+    .catch(error=>{
+      if(!cancelled) setBroadcastError(error.message||'Unable to load broadcasters.');
+    })
+    .finally(()=>{
+      if(!cancelled) setBroadcastLoading(false);
+    });
+
+  return ()=>{cancelled=true;};
+},[page,broadcastFixtureId]);
   const [liveUpdatedAt, setLiveUpdatedAt] = useState<Date | null>(null);
   const[preds,setPreds]=useState<Pred[]>([]);
   const[loading,setLoading]=useState(true);
