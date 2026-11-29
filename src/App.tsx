@@ -2710,7 +2710,7 @@ const positionCategory=isGoalkeeper
                           Find official football videos and any live
                           broadcasts made available by FIFA.
                         </p>
-                        <a href="https://www.youtube.com/@ FIFA"
+                        <a href="https://www.youtube.com/@FIFA"
                            target="_blank" rel="noopener noreferrer">
                           Visit YouTube <ExternalLink/>
                         </a>
