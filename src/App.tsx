@@ -2823,25 +2823,22 @@ const positionCategory=isGoalkeeper
                         :'Nigeria availability is not confirmed.'}
                     </p>
 
-                    {station.url?(
-                      <a
-                        href={station.url}
-                        target="_blank"
-                        rel="noopener noreferrer" 
-{station.url?(
+                    
+{station.url ? (
   <a
     className="broadcast-watch-button"
     href={station.url}
     target="_blank"
     rel="noopener noreferrer"
   >
-    <PlayCircle size={18}/>
+    <PlayCircle size={18} />
     WATCH LIVE
-    <ExternalLink size={15}/>
+    <ExternalLink size={15} />
   </a>
-):(
+) : (
   <small>Official streaming link unavailable</small>
 )}
+
                   </div>
                 </article>
               );
