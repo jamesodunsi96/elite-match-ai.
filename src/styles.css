@@ -4060,3 +4060,138 @@ url("/1795724082151.jpg") center / cover no-repeat;
   color: #aab5ad;
   font-size: 11px;
 }
+
+/* ELITE MATCH AI — LOCKED PREMIUM VISUAL THEME */
+:root {
+  color-scheme: dark;
+  --bg: #050b19;
+  --panel: #0d1930;
+  --line: #263e65;
+  --muted: #aab8d0;
+  --green: #16e58a;
+  --gold: #ffc928;
+  --blue: #075cff;
+}
+
+html, body {
+  background: var(--bg) !important;
+  color: #f5f7ff;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 75% 0%, #123d7955, transparent 42%),
+    #050b19 !important;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #030817, #07152c) !important;
+  border-right: 1px solid var(--line) !important;
+}
+
+.brand b {
+  color: var(--gold) !important;
+}
+
+.mark {
+  background: linear-gradient(145deg, #ffe98a, #d99b16) !important;
+  color: #101827 !important;
+  box-shadow: 0 0 22px #ffc92855;
+}
+
+.nav {
+  color: #d0d9ec !important;
+  border-radius: 12px !important;
+  margin: 5px 0 !important;
+}
+
+.nav.active {
+  background: linear-gradient(100deg, #ffc928, #d99500) !important;
+  color: #101827 !important;
+  box-shadow: 0 0 18px #ffc92855 !important;
+}
+
+header {
+  background: #050b19ed !important;
+  border-color: var(--line) !important;
+  backdrop-filter: blur(16px);
+}
+
+main, .content {
+  background: transparent !important;
+}
+
+.stats article,
+.details article,
+.match {
+  background: linear-gradient(145deg, #12213d, #091326) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 10px 28px #0005;
+}
+
+.section-title h2,
+.welcome h1,
+.heading h1 {
+  color: #f5f7ff !important;
+}
+
+.section-title label,
+.welcome label {
+  color: var(--gold) !important;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 50%, #174b8a88, transparent 50%),
+    linear-gradient(120deg, #101d38, #071329) !important;
+  border: 1px solid #31558b !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 45px #0006;
+}
+
+.hero h2 em {
+  color: var(--gold) !important;
+}
+
+.hero button,
+.broadcast-watch-button {
+  background: linear-gradient(135deg, #ffe16b, #e9a900) !important;
+  color: #111827 !important;
+  border: 1px solid #ffdf66 !important;
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+}
+
+.match:hover,
+.details .match:hover {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 18px #ffc92822;
+}
+
+.notice {
+  background: #101d35 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 13px !important;
+}
+
+.empty {
+  background: #0c1830 !important;
+  border-color: #315080 !important;
+  border-radius: 14px !important;
+}
+
+footer {
+  background: #040a17 !important;
+  border-color: var(--line) !important;
+}
+
+@media (max-width: 650px) {
+  .hero {
+    border-radius: 15px !important;
+  }
+
+  .nav.active {
+    box-shadow: 0 0 14px #ffc92844 !important;
+  }
+}
