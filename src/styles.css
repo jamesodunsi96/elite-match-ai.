@@ -4195,3 +4195,80 @@ footer {
     box-shadow: 0 0 14px #ffc92844 !important;
   }
 }
+/* ELITE MATCH TV — PREMIUM HERO */
+
+.broadcast-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 190px;
+  padding: 30px;
+  margin: 22px 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 201, 40, 0.28);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 85% 50%, rgba(0, 119, 255, 0.25), transparent 35%),
+    linear-gradient(120deg, #101d36, #071124 75%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+}
+
+.broadcast-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.broadcast-hero-content label {
+  color: #ffc928;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.broadcast-hero-content h3 {
+  margin: 13px 0 9px;
+  color: #ffffff;
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 800;
+}
+
+.broadcast-hero-content p {
+  margin: 0;
+  color: #aebbd0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.broadcast-hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  color: #ffc928;
+  border: 1px solid rgba(255, 201, 40, 0.35);
+  border-radius: 24px;
+  background: rgba(255, 201, 40, 0.08);
+  box-shadow: 0 0 35px rgba(0, 119, 255, 0.16);
+}
+
+@media (max-width: 600px) {
+  .broadcast-hero {
+    min-height: 160px;
+    padding: 22px;
+  }
+
+  .broadcast-hero-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .broadcast-hero-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+}
