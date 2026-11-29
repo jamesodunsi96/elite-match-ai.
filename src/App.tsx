@@ -807,50 +807,99 @@ useEffect(()=>{
     ?preds.find(p=>p.matchId===selected)
     :undefined;
 
+  
   const renderTeamStats=(team:TeamSummary,name:string)=>(
-    <article>
-      <h3>{name}</h3>
+    <article style={{
+      background:'linear-gradient(145deg,#14251f,#101923)',
+      border:'1px solid rgba(215,189,114,.28)',
+      borderRadius:16,
+      padding:18,
+      boxShadow:'0 8px 24px rgba(0,0,0,.16)'
+    }}>
+      <div style={{
+        display:'flex',
+        alignItems:'center',
+        justifyContent:'space-between',
+        marginBottom:18
+      }}>
+        <h3 style={{margin:0,color:'#d7bd72'}}>{name}</h3>
+        <span style={{
+          fontSize:10,
+          color:'#d7bd72',
+          border:'1px solid rgba(215,189,114,.35)',
+          padding:'5px 9px',
+          borderRadius:20
+        }}>TEAM FORM</span>
+      </div>
 
       <div className="prob">
         <span>Recent form</span>
         <b>{team.form.join(' · ')||'Unavailable'}</b>
       </div>
 
-      <div className="prob">
-        <span>Matches played</span>
-        <b>{team.matchesPlayed}</b>
-      </div>
-
-      <div className="prob">
-        <span>Wins / Draws / Losses</span>
-        <b>{team.wins} / {team.draws} / {team.losses}</b>
-      </div>
-
-      <div className="prob">
-        <span>Goals scored</span>
-        <b>{team.goalsScored}</b>
-      </div>
-
-      <div className="prob">
-        <span>Goals conceded</span>
-        <b>{team.goalsConceded}</b>
-      </div>
-
-      <hr/>
-
-      <div className="prob">
-        <span>Average goals scored</span>
-        <b>{team.averageGoalsScored.toFixed(2)}</b>
-      </div>
-
-      <div className="prob">
-        <span>Average goals conceded</span>
-        <b>{team.averageGoalsConceded.toFixed(2)}</b>
+      <div style={{
+        display:'grid',
+        gridTemplateColumns:'repeat(2,minmax(0,1fr))',
+        gap:10,
+        margin:'16px 0'
+      }}>
+        {[
+          ['Matches',team.matchesPlayed],
+          ['Wins',team.wins],
+          ['Draws',team.draws],
+          ['Losses',team.losses]
+        ].map(([label,value])=>(
+          <div key={String(label)} style={{
+            background:'rgba(255,255,255,.045)',
+            border:'1px solid rgba(255,255,255,.07)',
+            borderRadius:11,
+            padding:12
+          }}>
+            <small style={{opacity:.65}}>{label}</small>
+            <div style={{fontSize:22,fontWeight:800,marginTop:5}}>
+              {value}
+            </div>
+          </div>
+        ))}
       </div>
 
       <hr/>
 
-      <h3>Recent matches</h3>
+      <h3 style={{fontSize:14}}>Goal performance</h3>
+
+      {[
+        ['Goals scored',team.goalsScored],
+        ['Goals conceded',team.goalsConceded]
+      ].map(([label,value])=>(
+        <div className="prob" key={String(label)}>
+          <span>{label}</span>
+          <b>{value}</b>
+        </div>
+      ))}
+
+      <div style={{
+        display:'grid',
+        gridTemplateColumns:'repeat(2,minmax(0,1fr))',
+        gap:10,
+        marginTop:12
+      }}>
+        <div style={{background:'rgba(34,197,94,.08)',padding:12,borderRadius:10}}>
+          <small style={{opacity:.7}}>Avg. scored</small>
+          <div style={{fontSize:19,fontWeight:800,color:'#4ade80'}}>
+            {team.averageGoalsScored.toFixed(2)}
+          </div>
+        </div>
+        <div style={{background:'rgba(248,113,113,.08)',padding:12,borderRadius:10}}>
+          <small style={{opacity:.7}}>Avg. conceded</small>
+          <div style={{fontSize:19,fontWeight:800,color:'#fca5a5'}}>
+            {team.averageGoalsConceded.toFixed(2)}
+          </div>
+        </div>
+      </div>
+
+      <hr/>
+
+      <h3 style={{fontSize:14}}>Recent matches</h3>
 
       {team.recentMatches.length===0?(
         <p className="muted">No completed matches available.</p>
@@ -867,6 +916,7 @@ useEffect(()=>{
       ))}
     </article>
   );
+
 
   const renderBestPick=(pick:BestPick,index:number)=>(
     <article className="match" key={pick.matchId}>
