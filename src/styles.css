@@ -4012,3 +4012,51 @@ url("/1795724082151.jpg") center / cover no-repeat;
     min-height: auto;
   }
 }
+/* ELITE MATCH — BROADCAST MATCH SELECTOR */
+
+.broadcast-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: linear-gradient(145deg, #172a22, #0a1511);
+  border: 1px solid rgba(215,189,114,.35);
+  border-radius: 16px;
+}
+
+.broadcast-selector label {
+  color: #d7bd72;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.broadcast-selector select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #465440;
+  border-radius: 10px;
+  outline: none;
+  background: #101b17;
+  color: #f5f7f5;
+  font: inherit;
+  font-size: 13px;
+}
+
+.broadcast-selector select:focus {
+  border-color: #d7bd72;
+  box-shadow: 0 0 0 3px rgba(215,189,114,.12);
+}
+
+.live-video-info p {
+  min-height: auto;
+  overflow-wrap: anywhere;
+}
+
+.live-video-info small {
+  display: block;
+  margin-top: 12px;
+  color: #aab5ad;
+  font-size: 11px;
+}
