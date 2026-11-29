@@ -255,6 +255,7 @@ const [pushMessage,setPushMessage]=useState('');
   const[liveMatches,setLiveMatches]=useState<Match[]>([]);
 const[liveLoading,setLiveLoading]=useState(false);
 const[liveError,setLiveError]=useState('');
+  const [liveUpdatedAt, setLiveUpdatedAt] = useState<Date | null>(null);
   const[preds,setPreds]=useState<Pred[]>([]);
   const[loading,setLoading]=useState(true);
   const[query,setQuery]=useState('');
@@ -353,8 +354,9 @@ return matchesSearch && matchesStatus && matchesDateFrom && matchesDateTo;
         return data;
       })
       .then(data=>{
-        setLiveMatches(data.matches||[]);
-      })
+  setLiveMatches(data.matches||[]);
+  setLiveUpdatedAt(new Date());
+})
       .catch(error=>{
         setLiveMatches([]);
         setLiveError(error.message||'Unable to load live matches.');
