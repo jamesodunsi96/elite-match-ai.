@@ -2762,19 +2762,43 @@ const positionCategory=isGoalkeeper
           <div className="broadcast-screen-glow"></div>
 
           <div className="broadcast-screen-content">
-            <Tv size={54}/>
+            <Tv size={42}/>
 
-            <span>ELITE MATCH AI</span>
+<span>ELITE MATCH AI · MATCH CENTRE</span>
 
-            <h2>
-              {matches.find(m=>m.id===broadcastFixtureId)?.home}
-              {' VS '}
-              {matches.find(m=>m.id===broadcastFixtureId)?.away}
-            </h2>
+<div className="broadcast-team-versus">
+  <div className="broadcast-team">
+    {matches.find(m=>m.id===broadcastFixtureId)?.homeLogo ? (
+      <img
+        src={matches.find(m=>m.id===broadcastFixtureId)?.homeLogo!}
+        alt="Home team"
+      />
+    ) : (
+      <span className="broadcast-team-fallback">
+        {matches.find(m=>m.id===broadcastFixtureId)?.home.slice(0,1)}
+      </span>
+    )}
+    <strong>{matches.find(m=>m.id===broadcastFixtureId)?.home}</strong>
+  </div>
 
-            <p>
-              Your selected match broadcast centre
-            </p>
+  <div className="broadcast-versus">VS</div>
+
+  <div className="broadcast-team">
+    {matches.find(m=>m.id===broadcastFixtureId)?.awayLogo ? (
+      <img
+        src={matches.find(m=>m.id===broadcastFixtureId)?.awayLogo!}
+        alt="Away team"
+      />
+    ) : (
+      <span className="broadcast-team-fallback">
+        {matches.find(m=>m.id===broadcastFixtureId)?.away.slice(0,1)}
+      </span>
+    )}
+    <strong>{matches.find(m=>m.id===broadcastFixtureId)?.away}</strong>
+  </div>
+</div>
+
+<p>Your selected match broadcast centre</p>
 
             <small>
               Select an official broadcaster below to check viewing options.
