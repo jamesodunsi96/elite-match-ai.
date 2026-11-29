@@ -2737,28 +2737,68 @@ const positionCategory=isGoalkeeper
     </div>
 
     <div className="broadcast-selector">
-      <label htmlFor="broadcast-fixture">SELECT A MATCH</label>
-      <select
-        id="broadcast-fixture"
-        value={broadcastFixtureId}
-        onChange={e=>setBroadcastFixtureId(e.target.value)}
-      >
-        <option value="">Choose a match...</option>
-        {matches.map(m=>(
-  <option key={m.id} value={m.id}>
-    {m.home} vs {m.away} · {m.competition} · {
-      /(LIVE|INPLAY|1ST_HALF|2ND_HALF|HALF_TIME|EXTRA_TIME|PENALTY)/i.test(m.status)
-        ? 'LIVE'
-        : /(FT|FINISHED|AET|PEN)/i.test(m.status)
-        ? 'FINISHED'
-        : new Date(m.kickoff).getTime() > Date.now()
-        ? 'UPCOMING'
-        : statusLabel(m.status).toUpperCase()
-    }
-  </option>
-))}
-      </select>
+    
+<div className="broadcast-selector">
+  <label>SELECT A MATCH</label>
+
+  <button
+    type="button"
+    className="broadcast-picker-trigger"
+    onClick={()=>setBroadcastPickerOpen(!broadcastPickerOpen)}
+  >
+    <span>
+      {broadcastFixtureId
+        ? `${matches.find(m=>m.id===broadcastFixtureId)?.home} vs ${matches.find(m=>m.id===broadcastFixtureId)?.away}`
+        : 'Choose a football match'}
+    </span>
+    <span>{broadcastPickerOpen ? '▲' : '▼'}</span>
+  </button>
+
+  {broadcastPickerOpen&&(
+    <div className="broadcast-picker-panel">
+      <input
+        type="text"
+        placeholder="Search team or competition..."
+        value={broadcastSearch}
+        onChange={e=>setBroadcastSearch(e.target.value)}
+        className="broadcast-picker-search"
+      />
+
+      <div className="broadcast-picker-list">
+        {matches
+          .filter(m=>`${m.home} ${m.away} ${m.competition}`.toLowerCase().includes(broadcastSearch.toLowerCase()))
+          .map(m=>(
+            <button
+              type="button"
+              key={m.id}
+              className={`broadcast-match-option ${broadcastFixtureId===m.id?'selected':''}`}
+              onClick={()=>{
+                setBroadcastFixtureId(m.id);
+                setBroadcastPickerOpen(false);
+                setBroadcastSearch('');
+              }}
+            >
+              <span className="broadcast-match-teams">
+                {m.home} <span>vs</span> {m.away}
+              </span>
+              <span className="broadcast-match-meta">
+                {m.competition}
+                {' · '}
+                {/(LIVE|INPLAY|1ST_HALF|2ND_HALF|HALF_TIME|EXTRA_TIME|PENALTY)/i.test(m.status)
+                  ? 'LIVE'
+                  : /(FT|FINISHED|AET|PEN)/i.test(m.status)
+                  ? 'FINISHED'
+                  : new Date(m.kickoff).getTime()>Date.now()
+                  ? 'UPCOMING'
+                  : statusLabel(m.status).toUpperCase()}
+              </span>
+            </button>
+          ))}
+      </div>
     </div>
+  )}
+</div>
+
     {broadcastFixtureId&&(
       <div className="broadcast-player-shell">
         <div className="broadcast-player-top">
