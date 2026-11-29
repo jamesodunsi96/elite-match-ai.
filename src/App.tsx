@@ -1444,7 +1444,88 @@ Open Dashboard <ChevronRight size={16}/>
       </div>
     </div>
 
+{(()=>{
+  const matchEvents=[...(fixtureDetails.fixture?.events||[])].sort(
+    (a:any,b:any)=>
+      (Number(a.minute)||0)-(Number(b.minute)||0) ||
+      (Number(a.extra_minute)||0)-(Number(b.extra_minute)||0)
+  );
 
+  return (
+    <div style={{
+      background:'var(--card-bg, #111827)',
+      border:'1px solid var(--border, #263244)',
+      borderRadius:16,
+      padding:20,
+      marginBottom:24
+    }}>
+      <div className="section-title">
+        <div>
+          <label>MATCH EVENTS</label>
+          <h2>Match timeline</h2>
+        </div>
+      </div>
+
+      {matchEvents.length>0 ? (
+        <div style={{display:'grid',gap:14}}>
+          {matchEvents.map((event:any,index:number)=>{
+            const eventName=String(
+              event.type?.name||
+              event.type?.developer_name||
+              event.type?.code||
+              'Match event'
+            );
+
+            const eventText=eventName.toLowerCase();
+
+            const icon=eventText.includes('goal')?'⚽':
+              eventText.includes('yellow')?'🟨':
+              eventText.includes('red')?'🟥':
+              eventText.includes('substitution')?'🔄':'•';
+
+            const minute=event.minute!=null
+              ? `${event.minute}${event.extra_minute ? `+${event.extra_minute}` : ''}'`
+              : '—';
+
+            const player=
+              event.player?.name||
+              event.player_name||
+              event.related_player?.name||
+              event.team?.name||
+              event.participant?.name||
+              'Player details unavailable';
+
+            return (
+              <div key={event.id||index} style={{
+                display:'flex',
+                alignItems:'center',
+                gap:14,
+                padding:'12px 14px',
+                background:'rgba(255,255,255,0.035)',
+                borderRadius:10
+              }}>
+                <b style={{minWidth:42,color:'var(--accent, #22c55e)'}}>
+                  {minute}
+                </b>
+                <span style={{fontSize:20}}>{icon}</span>
+                <div>
+                  <b>{eventName}</b>
+                  <div style={{fontSize:13,opacity:0.7,marginTop:3}}>
+                    {player}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <p style={{opacity:0.65,fontSize:14}}>
+          No match events have been supplied yet. Events will appear here when Sportmonks makes them available.
+        </p>
+      )}
+    </div>
+  );
+})()}
 <div style={{
   display:'grid',
   gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',
