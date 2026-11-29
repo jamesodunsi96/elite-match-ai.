@@ -2460,30 +2460,25 @@ const positionCategory=isGoalkeeper
                             ):page==='Football Live'?(
                 <>
                   <div className="section-title">
-                    <div>
-                      <label>LIVE FOOTBALL CENTRE</label>
-                      <h2>Matches happening now</h2>
+  <div>
+    <label>LIVE FOOTBALL CENTRE</label>
+    <h2>Matches happening now</h2>
 
-{liveUpdatedAt && (
-  <small>
-    Last updated: {liveUpdatedAt.toLocaleTimeString('en-GB', {
-      timeZone: 'Africa/Lagos'
-    })} WAT
-  </small>
-)}
+    {liveUpdatedAt && (
+      <small>
+        Last updated: {liveUpdatedAt.toLocaleTimeString('en-GB', {
+          timeZone: 'Africa/Lagos'
+        })} WAT
+      </small>
+    )}
+  </div>
+
+  <button onClick={loadLiveMatches} disabled={liveLoading}>
+    <RefreshCw/>
+    {liveLoading ? 'Refreshing...' : 'Refresh'}
+  </button>
 </div>
-
-<button onClick={loadLiveMatches}>
-  <RefreshCw/>
-  Refresh
-</button>
-                    </div>
-                    <button onClick={loadLiveMatches}>
-                      <RefreshCw/>
-                      Refresh
-                    </button>
-                  </div>
-
+                  
                   <div className="notice">
                     <Wifi/>
                     <div>
