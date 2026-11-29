@@ -1398,10 +1398,11 @@ Open Dashboard <ChevronRight size={16}/>
     <b>{chosen.away}</b>
   </div>
 </div>
-                <p>
-                  Kick-off {formatKickoff(chosen.kickoff)}
-                  · {statusLabel(chosen.status)}
-                </p>
+  <p>
+     {chosen.score ? `LIVE SCORE: ${chosen.score} · ` : ''}
+     Kick-off {formatKickoff(chosen.kickoff)}
+    · {statusLabel(chosen.status)}
+  </p>
               </div>
 {fixtureDetailsLoading&&(
   <div className="empty">
