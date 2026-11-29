@@ -4581,3 +4581,68 @@ footer {
     font-size: 18px;
   }
 }
+/* ELITE MATCH TV — SPORTYTV CONNECTION */
+
+.sportytv-connect {
+  width: 100%;
+  margin: 22px 0;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #31517d;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at top, #174b8a55, transparent 65%),
+    linear-gradient(145deg, #12213d, #071124);
+  box-shadow: 0 12px 30px #0006;
+}
+
+.sportytv-connect > span {
+  color: #ffc928;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.sportytv-connect h3 {
+  color: #fff;
+  font-size: 23px;
+  margin: 12px 0 8px;
+}
+
+.sportytv-connect p {
+  color: #aabbd5;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.sportytv-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  color: #071124;
+  background: linear-gradient(135deg, #ffe27a, #ffc928);
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 5px 20px #ffc92833;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.sportytv-open-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #ffc92855;
+}
+
+@media(max-width:650px) {
+  .sportytv-connect {
+    padding: 20px 14px;
+  }
+
+  .sportytv-connect h3 {
+    font-size: 20px;
+  }
+}
