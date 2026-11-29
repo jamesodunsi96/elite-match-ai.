@@ -624,7 +624,7 @@ loadPerformance();
 const visibleMatches = page === 'Overview'
   ? filtered.slice(0, 5)
   : filtered;
-  const chosen=matches.find(m=>m.id===selected);
+  const chosen=matches.find(m=>m.id===selected)||liveMatches.find(m=>m.id===selected);
   const isReal=source==='SPORTMONKS';
   const isDemo=source==='DEMO_DATA';
 useEffect(()=>{
