@@ -1742,15 +1742,25 @@ app.get('/api/fixture-odds/:fixtureId', async (req, res) => {
     });
   }
 });
+
 // Get broadcasters for a specific fixture.
 app.get('/api/fixture-broadcasts/:fixtureId', async (req, res) => {
   const { fixtureId } = req.params;
 
-  if (!/^\d+$/.test(fixtureId) ||
-      !Number.isSafeInteger(Number(fixtureId)) ||
-      Number(fixtureId) <= 0) {
+  if (
+    !/^\d+$/.test(fixtureId) ||
+    !Number.isSafeInteger(Number(fixtureId)) ||
+    Number(fixtureId) <= 0
+  ) {
     return res.status(400).json({
       error: 'A valid fixture ID is required.'
+    });
+  }
+
+  if (!SPORTMONKS_TOKEN) {
+    return res.status(503).json({
+      source: 'SPORTMONKS',
+      error: 'Sportmonks API token is not configured.'
     });
   }
 
@@ -1761,7 +1771,30 @@ app.get('/api/fixture-broadcasts/:fixtureId', async (req, res) => {
 
     url.searchParams.set('include', 'countries');
 
-    const data = await sportmonksGet(url);
+    const response = await fetch(url, {
+      headers: {
+        Authorization: SPORTMONKS_TOKEN,
+        Accept: 'application/json'
+      },
+      signal: AbortSignal.timeout(12000)
+    });
+
+    if (!response.ok) {
+      console.error(
+        'Broadcaster request failed:',
+        response.status
+      );
+
+      return res.status(502).json({
+        source: 'SPORTMONKS',
+        error: response.status === 429
+          ? 'Sportmonks is temporarily rate-limiting requests. Please try again shortly.'
+          : 'Unable to retrieve broadcaster information.'
+      });
+    }
+
+    const result: any = await response.json();
+    const data = result.data;
 
     if (!Array.isArray(data)) {
       throw new Error('Unexpected broadcaster response.');
@@ -1786,7 +1819,7 @@ app.get('/api/fixture-broadcasts/:fixtureId', async (req, res) => {
 
     return res.status(502).json({
       source: 'SPORTMONKS',
-      error: 'Unable to retrieve broadcaster information.'
+      error: 'Broadcaster request timed out or failed. Please try again.'
     });
   }
 });
