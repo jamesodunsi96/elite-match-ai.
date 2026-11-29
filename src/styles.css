@@ -4646,3 +4646,71 @@ footer {
     font-size: 20px;
   }
 }
+
+/* ELITE MATCH TV — SELECTOR REDESIGN */
+
+.broadcast-selector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 24px;
+  border: 1px solid #30476b;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top right, #174b8a44, transparent 55%),
+    linear-gradient(145deg, #101d35, #080f20);
+  box-shadow: 0 14px 35px #0005;
+}
+
+.broadcast-selector label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffc928;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.broadcast-selector select {
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 46px 14px 17px;
+  border: 1px solid #3a5278;
+  border-radius: 13px;
+  outline: none;
+  appearance: auto;
+  background: #0b172b;
+  color: #f5f7ff;
+  font: 600 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.broadcast-selector select:hover {
+  border-color: #ffc928;
+}
+
+.broadcast-selector select:focus {
+  border-color: #ffc928;
+  box-shadow: 0 0 0 4px #ffc92820;
+}
+
+.broadcast-selector select option {
+  background: #0b172b;
+  color: #f5f7ff;
+  padding: 12px;
+}
+
+@media(max-width:650px) {
+  .broadcast-selector {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .broadcast-selector select {
+    min-height: 55px;
+    font-size: 12px;
+  }
+                    }
