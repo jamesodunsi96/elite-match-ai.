@@ -2749,7 +2749,45 @@ const positionCategory=isGoalkeeper
         ))}
       </select>
     </div>
+    {broadcastFixtureId&&(
+      <div className="broadcast-player-shell">
+        <div className="broadcast-player-top">
+          <span>ELITE MATCH TV</span>
+          <span className="broadcast-live-label">
+            <i></i> BROADCAST CENTRE
+          </span>
+        </div>
 
+        <div className="broadcast-player-screen">
+          <div className="broadcast-screen-glow"></div>
+
+          <div className="broadcast-screen-content">
+            <Tv size={54}/>
+
+            <span>ELITE MATCH AI</span>
+
+            <h2>
+              {matches.find(m=>m.id===broadcastFixtureId)?.home}
+              {' VS '}
+              {matches.find(m=>m.id===broadcastFixtureId)?.away}
+            </h2>
+
+            <p>
+              Your selected match broadcast centre
+            </p>
+
+            <small>
+              Select an official broadcaster below to check viewing options.
+            </small>
+          </div>
+        </div>
+
+        <div className="broadcast-player-footer">
+          <span>OFFICIAL BROADCAST INFORMATION</span>
+          <span>ELITE MATCH AI</span>
+        </div>
+      </div>
+    )}
     {broadcastLoading&&(
       <div className="empty">
         <Tv/>
