@@ -2736,8 +2736,6 @@ const positionCategory=isGoalkeeper
       </div>
     </div>
 
-    <div className="broadcast-selector">
-    
 <div className="broadcast-selector">
   <label>SELECT A MATCH</label>
 
