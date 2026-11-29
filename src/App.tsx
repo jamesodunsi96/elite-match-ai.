@@ -2743,10 +2743,18 @@ const positionCategory=isGoalkeeper
       >
         <option value="">Choose a match...</option>
         {matches.map(m=>(
-          <option key={m.id} value={m.id}>
-            {m.home} vs {m.away} · {m.competition}
-          </option>
-        ))}
+  <option key={m.id} value={m.id}>
+    {m.home} vs {m.away} · {m.competition} · {
+      /(LIVE|INPLAY|1ST_HALF|2ND_HALF|HALF_TIME|EXTRA_TIME|PENALTY)/i.test(m.status)
+        ? 'LIVE'
+        : /(FT|FINISHED|AET|PEN)/i.test(m.status)
+        ? 'FINISHED'
+        : new Date(m.kickoff).getTime() > Date.now()
+        ? 'UPCOMING'
+        : statusLabel(m.status).toUpperCase()
+    }
+  </option>
+))}
       </select>
     </div>
     {broadcastFixtureId&&(
