@@ -1064,8 +1064,6 @@ async function getTeamRecentMatches(teamId: string, limit = 5) {
 }
 
 function summarizeTeam(matches: TeamMatch[]) {
-
-function summarizeTeam(matches: TeamMatch[]) {
   const count = matches.length;
 
   const goalsFor = matches.reduce(
