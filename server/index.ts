@@ -1173,6 +1173,18 @@ let bestPicksCache: BestPickCache | null = null;
 function getMarketCandidates(probabilities: any) {
   return [
     {
+      market: 'Home Win',
+      probability: probabilities.homeWin
+    },
+    {
+      market: 'Draw',
+      probability: probabilities.draw
+    },
+    {
+      market: 'Away Win',
+      probability: probabilities.awayWin
+    },
+    {
       market: 'Home or Draw',
       probability: probabilities.homeOrDraw
     },
@@ -1185,6 +1197,22 @@ function getMarketCandidates(probabilities: any) {
       probability: probabilities.over15
     },
     {
+      market: 'Under 1.5 Goals',
+      probability: probabilities.under15
+    },
+    {
+      market: 'Over 2.5 Goals',
+      probability: probabilities.over25
+    },
+    {
+      market: 'Under 2.5 Goals',
+      probability: probabilities.under25
+    },
+    {
+      market: 'Over 3.5 Goals',
+      probability: probabilities.over35
+    },
+    {
       market: 'Under 3.5 Goals',
       probability: probabilities.under35
     },
@@ -1195,10 +1223,6 @@ function getMarketCandidates(probabilities: any) {
     {
       market: 'BTTS - No',
       probability: probabilities.bttsNo
-    },
-    {
-      market: 'Over 2.5 Goals',
-      probability: probabilities.over25
     }
   ].filter(
     item =>
@@ -1206,6 +1230,7 @@ function getMarketCandidates(probabilities: any) {
       Number.isFinite(item.probability)
   );
 }
+
 function assessOddsFreshness(updatedAt: string | null) {
   if (!updatedAt) {
     return {
