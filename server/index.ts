@@ -1546,53 +1546,80 @@ const prediction = predictMatch(match);
       prediction.probabilities
     );
 
-    candidates.sort(
-      (a, b) => b.probability - a.probability
+        const eligibleMarkets = candidates.filter(
+      item => item.probability >= 65
     );
 
-    const bestMarket = candidates[0];
-
-    if (!bestMarket || bestMarket.probability < 65) {
+    if (eligibleMarkets.length === 0) {
       return null;
     }
-const bookmakerOdds = await getBestAvailableMarketOdds(
-  Number(fixture.id),
-  bestMarket.market,
-  fixture.home,
-  fixture.away
-);
-    const oddsComparison =
-  bookmakerOdds &&
-  Number.isFinite(bookmakerOdds.decimalOdds) &&
-  bookmakerOdds.decimalOdds > 1
-    ? {
-        rawImpliedProbability: Number(
-          (100 / bookmakerOdds.decimalOdds).toFixed(1)
-        ),
-        modelMinusImpliedPercentagePoints: Number(
+
+    const oddsByMarket = await getBestAvailableMarketOdds(
+      Number(fixture.id),
+      eligibleMarkets.map(item => item.market),
+      fixture.home,
+      fixture.away
+    );
+
+    const evaluatedCandidates = eligibleMarkets
+      .filter(item => {
+        const odds = oddsByMarket[item.market];
+
+        return (
+          odds &&
+          odds.freshness?.status === 'FRESH' &&
+          Number.isFinite(odds.decimalOdds) &&
+          odds.decimalOdds > 1
+        );
+      })
+      .map(item => {
+        const bookmakerOdds = oddsByMarket[item.market];
+
+        const rawImpliedProbability =
+          100 / bookmakerOdds.decimalOdds;
+
+        const valueEdge = Number(
           (
-            bestMarket.probability -
-            100 / bookmakerOdds.decimalOdds
+            item.probability -
+            rawImpliedProbability
           ).toFixed(1)
-        ),
-        method: 'RAW_IMPLIED_PROBABILITY_UNADJUSTED'
-      }
-    : null;
+        );
+
+        return {
+          ...item,
+          bookmakerOdds,
+          valueEdge,
+          rankingScore: valueEdge
+        };
+      })
+      .filter(item => item.valueEdge > 0)
+      .sort(
+        (a, b) => b.rankingScore - a.rankingScore
+      );
+
+    const bestMarket = evaluatedCandidates[0];
+
+    if (!bestMarket) {
+      return null;
+    }
+
+    const bookmakerOdds = bestMarket.bookmakerOdds;
+
+    const oddsComparison = {
+      rawImpliedProbability: Number(
+        (100 / bookmakerOdds.decimalOdds).toFixed(1)
+      ),
+      modelMinusImpliedPercentagePoints:
+        bestMarket.valueEdge,
+      method: 'RAW_IMPLIED_PROBABILITY_UNADJUSTED'
+    };
+
+    const valueEdge = bestMarket.valueEdge;
+
+    const freshnessPenalty = 0;
+
+    const rankingScore = bestMarket.rankingScore;
     
-    const valueEdge =
-      oddsComparison?.modelMinusImpliedPercentagePoints ?? null;
-
-    const freshnessPenalty =
-      bookmakerOdds?.freshness?.status === 'STALE'
-        ? 5
-        : bookmakerOdds?.freshness?.status === 'UNAVAILABLE'
-          ? 10
-          : 0;
-
-    const rankingScore =
-      valueEdge === null
-        ? null
-        : Number((valueEdge - freshnessPenalty).toFixed(1));
 
     const rankingBreakdown = {
       rawDifference: valueEdge,
