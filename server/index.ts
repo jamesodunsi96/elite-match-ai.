@@ -1279,27 +1279,37 @@ async function getBestAvailableMarketOdds(
       marketId: 1,
       matches: item =>
         item.label?.toLowerCase() === 'away'
-    },
-    'Home or Draw': {
-      marketId: 2,
-      matches: item => {
-        const label = (item.label ?? '').toLowerCase();
-        return (
-          label.includes('home') &&
-          label.includes('draw')
-        );
-      }
-    },
-    'Away or Draw': {
-      marketId: 2,
-      matches: item => {
-        const label = (item.label ?? '').toLowerCase();
-        return (
-          label.includes('away') &&
-          label.includes('draw')
-        );
-      }
-    },
+    }, 
+'Home or Draw': {
+  marketId: 2,
+  matches: item => {
+    const label = String(item.label ?? item.name ?? '')
+      .toLowerCase()
+      .replace(/\s+/g, '');
+
+    return [
+      'home/draw',
+      'draw/home',
+      '1x',
+      'homeordraw'
+    ].includes(label);
+  }
+},
+'Away or Draw': {
+  marketId: 2,
+  matches: item => {
+    const label = String(item.label ?? item.name ?? '')
+      .toLowerCase()
+      .replace(/\s+/g, '');
+
+    return [
+      'away/draw',
+      'draw/away',
+      'x2',
+      'awayordraw'
+    ].includes(label);
+  }
+},
     'Over 1.5 Goals': {
       marketId: 80,
       matches: item =>
