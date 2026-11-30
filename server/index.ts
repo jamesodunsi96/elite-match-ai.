@@ -2921,6 +2921,7 @@ if (!completedStates.includes(state)) {
       else if (market === 'over 2.5 goals') won = totalGoals >= 3;
       else if (market === 'under 2.5 goals') won = totalGoals <= 2;
       else if (market === 'under 3.5 goals') won = totalGoals <= 3;
+      else if (market === 'over 3.5 goals') won = totalGoals >= 4;
       else if (
         ['btts yes', 'btts - yes', 'both teams to score - yes'].includes(market)
       ) won = homeScore > 0 && awayScore > 0;
