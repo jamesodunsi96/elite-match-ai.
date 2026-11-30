@@ -1287,14 +1287,28 @@ async function getBestAvailableMarketOdds(
   matches: item => {
     const label = String(item.label ?? item.name ?? '')
       .toLowerCase()
-      .replace(/\s+/g, '');
+      .replace(/[^a-z0-9]/g, '');
+
+    const home = String(homeTeam || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+
+    const firstHomeWord = homeTeam
+      .toLowerCase()
+      .split(/\s+/)[0]
+      .replace(/[^a-z0-9]/g, '');
 
     return [
-      'home/draw',
-      'draw/home',
+      'homedraw',
+      'drawhome',
       '1x',
       'homeordraw'
-    ].includes(label);
+    ].includes(label) ||
+      (firstHomeWord.length >= 5 &&
+        (label === `drawor${firstHomeWord}` ||
+         label === `${firstHomeWord}ordraw`)) ||
+      label === `drawor${home}` ||
+      label === `${home}ordraw`;
   }
 },
 'Away or Draw': {
@@ -1302,14 +1316,28 @@ async function getBestAvailableMarketOdds(
   matches: item => {
     const label = String(item.label ?? item.name ?? '')
       .toLowerCase()
-      .replace(/\s+/g, '');
+      .replace(/[^a-z0-9]/g, '');
+
+    const away = String(awayTeam || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+
+    const firstAwayWord = awayTeam
+      .toLowerCase()
+      .split(/\s+/)[0]
+      .replace(/[^a-z0-9]/g, '');
 
     return [
-      'away/draw',
-      'draw/away',
+      'awaydraw',
+      'drawaway',
       'x2',
       'awayordraw'
-    ].includes(label);
+    ].includes(label) ||
+      (firstAwayWord.length >= 5 &&
+        (label === `drawor${firstAwayWord}` ||
+         label === `${firstAwayWord}ordraw`)) ||
+      label === `drawor${away}` ||
+      label === `${away}ordraw`;
   }
 },
     'Over 1.5 Goals': {
