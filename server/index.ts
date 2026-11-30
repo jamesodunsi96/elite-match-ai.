@@ -1259,7 +1259,9 @@ function assessOddsFreshness(updatedAt: string | null) {
 }
 async function getBestAvailableMarketOdds(
   fixtureId: number,
-  market: string
+  market: string,
+  homeTeam: string,
+  awayTeam: string
 ) {
   const marketRules: Record<string, {
     marketId: number;
