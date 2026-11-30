@@ -1265,23 +1265,76 @@ async function getBestAvailableMarketOdds(
     marketId: number;
     matches: (item: any) => boolean;
   }> = {
+    'Home Win': {
+      marketId: 1,
+      matches: item =>
+        item.label?.toLowerCase() === 'home'
+    },
+    'Draw': {
+      marketId: 1,
+      matches: item =>
+        item.label?.toLowerCase() === 'draw'
+    },
+    'Away Win': {
+      marketId: 1,
+      matches: item =>
+        item.label?.toLowerCase() === 'away'
+    },
+    'Home or Draw': {
+      marketId: 2,
+      matches: item => {
+        const label = (item.label ?? '').toLowerCase();
+        return (
+          label.includes('home') &&
+          label.includes('draw')
+        );
+      }
+    },
+    'Away or Draw': {
+      marketId: 2,
+      matches: item => {
+        const label = (item.label ?? '').toLowerCase();
+        return (
+          label.includes('away') &&
+          label.includes('draw')
+        );
+      }
+    },
     'Over 1.5 Goals': {
       marketId: 80,
       matches: item =>
         item.label?.toLowerCase() === 'over' &&
         Number(item.total) === 1.5
     },
-    'Under 3.5 Goals': {
+    'Under 1.5 Goals': {
       marketId: 80,
       matches: item =>
         item.label?.toLowerCase() === 'under' &&
-        Number(item.total) === 3.5
+        Number(item.total) === 1.5
     },
     'Over 2.5 Goals': {
       marketId: 80,
       matches: item =>
         item.label?.toLowerCase() === 'over' &&
         Number(item.total) === 2.5
+    },
+    'Under 2.5 Goals': {
+      marketId: 80,
+      matches: item =>
+        item.label?.toLowerCase() === 'under' &&
+        Number(item.total) === 2.5
+    },
+    'Over 3.5 Goals': {
+      marketId: 80,
+      matches: item =>
+        item.label?.toLowerCase() === 'over' &&
+        Number(item.total) === 3.5
+    },
+    'Under 3.5 Goals': {
+      marketId: 80,
+      matches: item =>
+        item.label?.toLowerCase() === 'under' &&
+        Number(item.total) === 3.5
     },
     'BTTS - Yes': {
       marketId: 14,
@@ -1292,22 +1345,9 @@ async function getBestAvailableMarketOdds(
       marketId: 14,
       matches: item =>
         item.label?.toLowerCase() === 'no'
-    },
-    'Home or Draw': {
-      marketId: 2,
-      matches: item => {
-        const label = (item.label ?? '').toLowerCase();
-        return label.includes('home') && label.includes('draw');
-      }
-    },
-    'Away or Draw': {
-      marketId: 2,
-      matches: item => {
-        const label = (item.label ?? '').toLowerCase();
-        return label.includes('away') && label.includes('draw');
-      }
     }
   };
+
 
   const rule = marketRules[market];
 
