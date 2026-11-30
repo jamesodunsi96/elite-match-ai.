@@ -1979,6 +1979,8 @@ app.get('/api/live-matches', async (_req, res) => {
 });
 
 // Get recent statistics for both teams.
+
+// Get recent statistics for both teams.
 app.get('/api/team-stats/:homeTeamId/:awayTeamId', async (req, res) => {
   const { homeTeamId, awayTeamId } = req.params;
 
@@ -1994,17 +1996,46 @@ app.get('/api/team-stats/:homeTeamId/:awayTeamId', async (req, res) => {
 
   try {
     const [homeMatches, awayMatches] = await Promise.all([
-      getTeamRecentMatches(homeTeamId),
-      getTeamRecentMatches(awayTeamId)
+      getTeamRecentMatches(homeTeamId, 50),
+      getTeamRecentMatches(awayTeamId, 50)
     ]);
+
+    const summarizeWindow = (matches: TeamMatch[]) => ({
+      ...summarizeTeam(matches),
+      sampleSize: matches.length,
+      recentMatches: undefined
+    });
+
+    const summarizeWindows = (matches: TeamMatch[]) => ({
+      last5: summarizeWindow(matches.slice(0, 5)),
+      last10: summarizeWindow(matches.slice(0, 10)),
+      last15: summarizeWindow(matches.slice(0, 15))
+    });
+
+    const buildFormAnalysis = (matches: TeamMatch[]) => ({
+      overall: summarizeWindows(matches),
+      homeOnly: summarizeWindows(
+        matches.filter(match => match.venue === 'HOME')
+      ),
+      awayOnly: summarizeWindows(
+        matches.filter(match => match.venue === 'AWAY')
+      )
+    });
 
     return res.json({
       source: 'SPORTMONKS',
       sampleSize: 5,
-      home: summarizeTeam(homeMatches),
-      away: summarizeTeam(awayMatches),
+
+      // Keep these fields for existing app compatibility.
+      home: summarizeTeam(homeMatches.slice(0, 5)),
+      away: summarizeTeam(awayMatches.slice(0, 5)),
+
+      // Expanded team form analysis.
+      homeFormAnalysis: buildFormAnalysis(homeMatches),
+      awayFormAnalysis: buildFormAnalysis(awayMatches),
+
       notice:
-        'Statistics use available completed fixtures. A team may have fewer than five matches if the data is unavailable.'
+        'Statistics use available completed Sportmonks fixtures. Actual sample sizes may be lower than requested when data is unavailable.'
     });
   } catch (error) {
     console.error('Team statistics error:', error);
@@ -2015,6 +2046,7 @@ app.get('/api/team-stats/:homeTeamId/:awayTeamId', async (req, res) => {
     });
   }
 });
+
 
 // Get detailed fixture, player and match statistics.
 app.get('/api/fixture-details/:fixtureId', async (req, res) => {
