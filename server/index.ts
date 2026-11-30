@@ -1521,7 +1521,9 @@ const prediction = predictMatch(match);
     }
 const bookmakerOdds = await getBestAvailableMarketOdds(
   Number(fixture.id),
-  bestMarket.market
+  bestMarket.market,
+  fixture.home,
+  fixture.away
 );
     const oddsComparison =
   bookmakerOdds &&
