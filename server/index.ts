@@ -1259,7 +1259,7 @@ function assessOddsFreshness(updatedAt: string | null) {
 }
 async function getBestAvailableMarketOdds(
   fixtureId: number,
-  market: string,
+  markets: string[],
   homeTeam: string,
   awayTeam: string
 ) {
@@ -1389,11 +1389,7 @@ async function getBestAvailableMarketOdds(
   };
 
 
-  const rule = marketRules[market];
-
-  if (!rule) {
-    return null;
-  }
+    const results: Record<string, any> = {};
 
   try {
     const url = new URL(
@@ -1405,45 +1401,57 @@ async function getBestAvailableMarketOdds(
     const odds = await sportmonksGet(url);
 
     if (!Array.isArray(odds)) {
-      return null;
+      return results;
     }
 
-    const matchingOdds = odds
-      .filter((item: any) =>
-        Number(item.market_id) === rule.marketId &&
-        item.stopped !== true &&
-        Number(item.value) > 1 &&
-        rule.matches(item)
-      )
-      .sort(
-        (a: any, b: any) =>
-          Number(b.value) - Number(a.value)
-      );
+    for (const market of markets) {
+      const rule = marketRules[market];
 
-    if (matchingOdds.length === 0) {
-      return null;
+      if (!rule) continue;
+
+      const matchingOdds = odds
+        .filter((item: any) =>
+          Number(item.market_id) === rule.marketId &&
+          item.stopped !== true &&
+          Number(item.value) > 1 &&
+          rule.matches(item)
+        )
+        .map((item: any) => ({
+          item,
+          freshness: assessOddsFreshness(
+            item.latest_bookmaker_update ?? null
+          )
+        }))
+        .filter(entry =>
+          entry.freshness.status === 'FRESH'
+        )
+        .sort((a, b) =>
+          Number(b.item.value) - Number(a.item.value)
+        );
+
+      if (matchingOdds.length === 0) continue;
+
+      const best = matchingOdds[0];
+
+      results[market] = {
+        bookmaker: best.item.bookmaker?.name ?? 'Unknown',
+        decimalOdds: Number(best.item.value),
+        updatedAt: best.item.latest_bookmaker_update ?? null,
+        freshness: best.freshness,
+        source: 'SPORTMONKS'
+      };
     }
 
-    const best = matchingOdds[0];
-
-    const updatedAt = best.latest_bookmaker_update ?? null;
-
-return {
-  bookmaker: best.bookmaker?.name ?? 'Unknown',
-  decimalOdds: Number(best.value),
-  updatedAt,
-  freshness: assessOddsFreshness(updatedAt),
-  source: 'SPORTMONKS'
-};
+    return results;
   } catch (error) {
     console.error(
       `Odds lookup failed for fixture ${fixtureId}:`,
       error
     );
 
-    return null;
+    return results;
   }
-      }
+}
 function weightedGoalAverage(
   matches: TeamMatch[],
   field: 'goalsFor' | 'goalsAgainst'
