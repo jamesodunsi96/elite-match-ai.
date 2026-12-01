@@ -1619,8 +1619,6 @@ const prediction = predictMatch(match);
     const freshnessPenalty = 0;
 
     const rankingScore = bestMarket.rankingScore;
-    
-
     const rankingBreakdown = {
       rawDifference: valueEdge,
       freshnessPenalty,
