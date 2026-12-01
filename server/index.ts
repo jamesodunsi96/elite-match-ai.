@@ -1623,12 +1623,7 @@ const prediction = predictMatch(match);
       rawDifference: valueEdge,
       freshnessPenalty,
       finalScore: rankingScore,
-      penaltyReason:
-        freshnessPenalty === 5
-          ? 'STALE_ODDS'
-          : freshnessPenalty === 10
-            ? 'FRESHNESS_UNAVAILABLE'
-            : 'NONE',
+      penaltyReason: 'NONE',
       method: 'EXPERIMENTAL_RAW_IMPLIED_DIFFERENCE_MINUS_FRESHNESS_PENALTY'
     };
 
